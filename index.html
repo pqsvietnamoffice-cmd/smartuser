@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn LMS, EMS PQS</title>
+<meta name="claude:search" content="Trang hướng dẫn sử dụng LMS PQS Global và hệ thống quản lý đào tạo EMS, viết cho giảng viên, quản trị khóa học và cán bộ quản lý đào tạo của Khoa. Mục lục dạng cây bên trái, ô tìm kiếm có gõ không dấu, mỗi việc một trang ngắn có các bước và hình chụp màn hình. Bố cục giống một trang tài liệu kiểu GitBook, trung tâm trợ giúp.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bình tĩnh, rõ ràng, như sổ tay nghiệp vụ của một phòng đào tạo.
+   IDEA: sổ tay tra cứu có gáy mục lục: chọn vai trò, lật tới đúng việc cần làm.
+   PICTURE: hình chụp màn hình thật, khung ô đỏ chỉ chỗ bấm; trang chủ là ba thẻ vai trò trên dải xanh PQS.
+   COLOUR and TYPE: xanh PQS #1f2a5c chủ đạo, đỏ PQS #c8102e điểm nhấn, nền trắng; Be Vietnam Pro.
+   LAYOUT: thanh trên có tìm kiếm; mục lục trái, bài giữa, "Trên trang này" phải; điện thoại thì mục lục trượt. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1424);--bg2:light-dark(#f5f6fa,#161c30);--ink:light-dark(#1c2133,#e6e8f0);--mute:light-dark(#5b6275,#9aa1b5);
+--line:light-dark(#e3e6ee,#283049);--navy:light-dark(#1f2a5c,#9fb0f0);--navyBg:#1f2a5c;--red:light-dark(#c8102e,#ff6b7f);
+--tint:light-dark(#edf0fa,#1d2542);--note:light-dark(#fff6e6,#2a2414);--noteL:light-dark(#e8a23a,#c88a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:0;z-index:30;height:60px;display:flex;align-items:center;gap:12px;padding:0 max(2vw,12px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap}
+.brand img{height:38px;width:auto;flex:none}
+.brand small{display:block;font-weight:500;font-size:13px;color:var(--mute);line-height:1.1}
+.brand span{line-height:1.15}
+.sbtn{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(340px,40vw);height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--mute);cursor:pointer;font-size:15px}
+.sbtn kbd{margin-left:auto;font:12px system-ui;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mbtn{display:none;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.side{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:18px 14px 40px;border-right:1px solid var(--line);font-size:15px}
+.grp{margin-bottom:10px}
+.ghead{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;font-weight:700;color:var(--ink)}
+.ghead:hover{background:var(--bg2)}
+.tag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:20px;background:var(--tint);color:var(--navy)}
+.tag.ems{background:light-dark(#fde8eb,#3a1a22);color:var(--red)}
+.chev{margin-left:auto;width:16px;height:16px;transition:transform .15s}
+.closed>.ghead .chev,.it.closed>.row .chev{transform:rotate(-90deg)}
+.closed>ul{display:none}
+.side ul{list-style:none;margin:0;padding:0 0 0 6px}
+.side ul ul{padding-left:14px;border-left:1px solid var(--line);margin-left:12px}
+.row{display:flex;align-items:center}
+.row a{flex:1;display:block;padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--mute);line-height:1.4}
+.row a:hover{background:var(--bg2);color:var(--ink)}
+.row a.on{background:var(--tint);color:var(--navy);font-weight:600}
+.row button{width:32px;height:32px;border:0;background:none;cursor:pointer;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:48px;padding:32px max(4vw,20px) 80px;justify-content:center}
+.crumb{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{text-decoration:none}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:8px 0 14px;text-wrap:balance;color:var(--ink)}
+h2{font-size:23px;line-height:1.3;margin:40px 0 10px;padding-top:6px;color:var(--ink)}
+h2 a{color:inherit;text-decoration:none}
+.acts{display:flex;gap:8px;margin:0 0 18px}
+.acts button{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--mute)}
+article p{margin:0 0 14px}
+ol.steps{list-style:none;counter-reset:b;padding:0;margin:0 0 16px}
+ol.steps li{counter-increment:b;position:relative;padding:10px 12px 10px 76px;border-bottom:1px dashed var(--line)}
+ol.steps li::before{content:"Bước " counter(b);position:absolute;left:0;top:10px;font-weight:700;color:var(--navy);font-size:14px;line-height:1.65}
+article ul{padding-left:22px;margin:0 0 16px}article ul li{margin:4px 0}
+figure{margin:18px 0 22px}
+figure button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}
+.note{margin:0 0 18px;padding:12px 16px;border-left:4px solid var(--noteL);background:var(--note);border-radius:0 8px 8px 0}
+.note b{color:var(--ink)}
+.scroll{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint);color:var(--navy)}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:18px 0}
+.card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--navy)}
+.card b{display:block;font-weight:600}.card span{font-size:14px;color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.pn a{padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:var(--navy)}
+.pn small{display:block;color:var(--mute);font-size:13px}.pn .nx{text-align:right;grid-column:2}
+.help{margin-top:28px;padding:16px;border-radius:12px;background:var(--bg2);font-size:15px;color:var(--mute)}
+.help b{color:var(--ink)}
+.toc{position:sticky;top:92px;align-self:start;font-size:14px;max-height:calc(100vh - 110px);overflow-y:auto}
+.toc p{margin:0 0 8px;font-weight:700;color:var(--ink)}
+.toc a{display:block;padding:4px 0 4px 12px;border-left:2px solid var(--line);text-decoration:none;color:var(--mute);line-height:1.4}
+.toc a.on{border-color:var(--red);color:var(--ink)}
+/* Trang chủ */
+.hero{grid-column:1/-1;margin:-32px calc(-1*max(4vw,20px)) 0;padding:clamp(36px,6vw,72px) max(4vw,20px) clamp(80px,9vw,110px);background:var(--navyBg);color:#fff}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,48px);max-width:760px;margin:0 0 12px}
+.hero p{max-width:640px;margin:0 0 24px;color:#cdd4f0;font-size:17px}
+.hero .sbtn{width:min(560px,100%);height:52px;margin:0;background:#fff;color:#5b6275;border:0;font-size:16px}
+.roles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-64px}
+.role{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 8px 24px rgba(20,30,70,.10)}
+.role:hover{border-color:var(--navy)}
+.role .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.role .ic.ems{background:light-dark(#fde8eb,#3a1a22);color:var(--red)}
+.role b{font-size:19px}.role span{color:var(--mute);font-size:15px}
+.role i{font-style:normal;font-size:14px;color:var(--navy);font-weight:600;margin-top:auto;padding-top:8px}
+.home2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;margin-top:36px}
+.home2 h2{margin-top:0;font-size:21px}
+.quick{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.quick a{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.quick a:hover{border-color:var(--navy)}
+.quick small{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+/* Tìm kiếm */
+dialog{border:0;padding:0;border-radius:14px;width:min(680px,94vw);max-height:80vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,20,40,.5)}
+.sbox{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sbox input{flex:1;border:0;outline:0;background:none;font:16px 'Be Vietnam Pro',sans-serif;color:var(--ink);height:36px}
+.sbox button{border:1px solid var(--line);background:none;border-radius:6px;font-size:12px;padding:2px 8px;cursor:pointer;color:var(--mute)}
+.res{max-height:calc(80vh - 64px);overflow-y:auto;padding:8px}
+.res a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.res a.sel,.res a:hover{background:var(--tint)}
+.res b{display:block;font-weight:600}.res small{color:var(--mute);font-size:13px}
+.res em{font-style:normal;background:light-dark(#ffe9a8,#5a4a10);border-radius:3px}
+.res .sn{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.res .empty{padding:24px;text-align:center;color:var(--mute)}
+#zoom{width:auto;max-width:96vw;max-height:94vh;background:#111}
+#zoom img{display:block;max-width:96vw;max-height:94vh}#zoom{overflow:auto;outline:none}
+@media(max-width:900px){#zoom{width:100vw;max-width:100vw;height:auto;max-height:90vh;border-radius:0}#zoom img{max-width:none;max-height:none;width:240vw;height:auto}}
+.veil{display:none}
+@media(max-width:1180px){.main{grid-template-columns:minmax(0,760px)}.toc{display:none}}
+@media(max-width:900px){
+ .mbtn{display:flex}.wrap{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:60px;z-index:25;width:min(320px,86vw);background:var(--bg);transform:translateX(-102%);transition:transform .2s}
+ .side.open{transform:none}
+ .veil.open{display:block;position:fixed;inset:60px 0 0;z-index:20;background:rgba(15,20,40,.4)}
+ .roles,.home2{grid-template-columns:minmax(0,1fr)}
+ .sbtn{width:44px;padding:0;justify-content:center;border:0;background:none}.sbtn span,.top .sbtn kbd{display:none}
+ .hero .sbtn{width:100%;padding:0 14px;justify-content:flex-start;background:#fff}.hero .sbtn span{display:inline}
+}
+@media(max-width:600px){
+ .brand small{display:none}
+ ol.steps li{padding-left:0;padding-top:30px}ol.steps li::before{top:6px}
+ .pn{grid-template-columns:minmax(0,1fr)}.pn .nx{grid-column:1}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--navy);white-space:normal}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){.side,.chev{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="mbtn" id="mbtn" aria-label="Mở mục lục"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#trang-chu"><img src="logo.png" alt="PQS" width="66" height="38"><span>Hướng dẫn PQS<small>LMS · EMS</small></span></a>
+  <button class="sbtn" id="sopen" aria-label="Tìm kiếm"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Tìm kiếm…</span><kbd>Ctrl K</kbd></button>
+</header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Mục lục"></nav>
+  <div class="veil" id="veil"></div>
+  <main class="main" id="main"><p>Đang tải hướng dẫn…</p></main>
+</div>
+<dialog id="sdlg" aria-label="Tìm kiếm">
+  <div class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sq" type="search" placeholder="Gõ việc cần làm, vd: chấm bài, điểm danh, đổi mật khẩu" autocomplete="off"><button id="sclose">Esc</button></div>
+  <div class="res" id="sres"></div>
+</dialog>
+<dialog id="zoom" aria-label="Phóng to hình"><img alt=""></dialog>
+<script src="noi-dung.js"></script>
+<script>
+{
+const HD = window.HD || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fold = s => [...s].map(c => c.normalize('NFD')[0].replace(/[đĐ]/, 'd').toLowerCase()).join('');
+const ICON = {
+  gv: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7M8 11h5"/>',
+  qt: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+  khoa: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 13h3M8 17h6"/>',
+};
+const QUICK = [['gv', 'Đăng nhập'], ['gv', 'Chấm và nhận xét'], ['gv', 'Sổ điểm'], ['qt', 'Tạo quiz'], ['qt', 'Ghi danh'], ['khoa', 'Tạo học kỳ'], ['khoa', 'Phân bổ theo vòng'], ['khoa', 'Duyệt điểm từ LMS'], ['khoa', 'Điểm danh một buổi']];
+
+// Chỉ mục: id → nơi hiển thị; thứ tự đọc để Trước, Sau
+const MAP = {}, ORDER = [], IDX = [];
+const txt = k => k.map(b => b[0] === 'img' ? b[2] : b[0] === 'table' ? b[1].flat().join(' ') : Array.isArray(b[1]) ? b[1].join(' ') : b[1]).join(' ');
+for (const g of HD) for (const t of g.trang) {
+  MAP[t.id] = { g, t };
+  ORDER.push(t.id);
+  IDX.push({ id: t.id, g, ten: t.ten, tren: '', text: txt(t.dau) });
+  for (const c of t.con) {
+    MAP[c.id] = t.tach ? { g, t, c } : { g, t, sec: c };
+    if (t.tach) ORDER.push(c.id);
+    IDX.push({ id: c.id, g, ten: c.ten, tren: t.ten, text: txt(c.khoi) });
+  }
+}
+for (const it of IDX) { it.ft = fold(it.ten + ' ' + it.tren); it.fx = fold(it.text); }
+
+// Chữ: thoát ký tự, nối "mục 2.4" và địa chỉ trang
+const inl = (s, g) => esc(s)
+  .replace(/https?:\/\/[^\s)<,]+|(?<![\w/.@])(?:app|smart)\.pqs-global\.com(?![\w/])/g, u => `<a href="${u.startsWith('http') ? u : 'https://' + u}" target="_blank" rel="noopener">${u}</a>`)
+  .replace(/mục (\d+(?:\.\d+)?)/g, (m, n) => g.so[n] ? `<a href="#${g.so[n]}">${m}</a>` : m);
+const blocks = (k, g) => k.map(b => {
+  const [t, a, c, w, h] = b;
+  if (t === 'p') return `<p>${inl(a, g)}</p>`;
+  if (t === 'steps') return `<ol class="steps">${a.map(x => `<li>${inl(x, g)}</li>`).join('')}</ol>`;
+  if (t === 'bullets') return `<ul>${a.map(x => `<li>${inl(x, g)}</li>`).join('')}</ul>`;
+  if (t === 'note') return `<p class="note"><b>Lưu ý:</b> ${inl(a, g)}</p>`;
+  if (t === 'img') return `<figure><button type="button" data-z="${esc(a)}" aria-label="Phóng to: ${esc(c)}"><img src="${esc(a)}" alt="${esc(c)}" width="${w}" height="${h}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`;
+  if (t === 'table') return `<div class="scroll"><table class="stack"><thead><tr>${a[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${a.slice(1).map(r => `<tr>${r.map((x, i) => `<td data-l="${esc(a[0][i])}">${inl(x, g)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return '';
+}).join('');
+
+// Mục lục trái
+const openG = new Set();
+let closedG = new Set();
+function side(cur) {
+  const m = MAP[cur];
+  $('#side').innerHTML = HD.map(g => `<div class="grp${closedG.has(g.id) ? ' closed' : ''}" data-g="${g.id}">
+    <button class="ghead" data-tg="${g.id}" aria-expanded="${!closedG.has(g.id)}">${esc(g.ten)} <span class="tag${g.he === 'EMS' ? ' ems' : ''}">${g.he}</span><svg class="chev ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul>${g.trang.map(t => {
+      const here = m && m.t === t, open = t.tach && (here || openG.has(t.id));
+      return `<li class="it${t.tach && !open ? ' closed' : ''}"><div class="row"><a href="#${t.id}" class="${here && !m.c ? 'on' : ''}">${esc(t.ten)}</a>${t.tach ? `<button data-tp="${t.id}" aria-label="Mở, đóng mục con" aria-expanded="${open}"><svg class="chev ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>` : ''}</div>
+      ${t.tach ? `<ul>${t.con.map(c => `<li><div class="row"><a href="#${c.id}" class="${m && m.c === c ? 'on' : ''}">${esc(c.ten)}</a></div></li>`).join('')}</ul>` : ''}</li>`;
+    }).join('')}</ul></div>`).join('');
+}
+$('#side').addEventListener('click', e => {
+  const tg = e.target.closest('[data-tg]'), tp = e.target.closest('[data-tp]');
+  if (tg) { const id = tg.dataset.tg; closedG.has(id) ? closedG.delete(id) : closedG.add(id); tg.parentElement.classList.toggle('closed'); tg.setAttribute('aria-expanded', !closedG.has(id)); }
+  else if (tp) { const li = tp.closest('.it'), id = tp.dataset.tp; li.classList.toggle('closed'); li.classList.contains('closed') ? openG.delete(id) : openG.add(id); tp.setAttribute('aria-expanded', !li.classList.contains('closed')); }
+  else if (e.target.closest('a')) menu(false);
+});
+
+// Trang
+const crumb = (g, t) => `<nav class="crumb" aria-label="Đường dẫn"><a href="#trang-chu">Trang chủ</a> › <span>${esc(g.ten)} <span class="tag${g.he === 'EMS' ? ' ems' : ''}">${g.he}</span></span>${t ? ` › <a href="#${t.id}">${esc(t.ten)}</a>` : ''}</nav>`;
+const acts = `<div class="acts"><button type="button" id="copy"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Sao chép link trang</span></button></div>`;
+const HELP = '<p class="help"><b>Cần hỗ trợ?</b> Gọi hoặc Zalo PQS Việt Nam: 0981 691 663 · Email: pqsvietnam.office@gmail.com. Khi báo lỗi, xin gửi kèm ảnh chụp màn hình và tài khoản đang dùng.</p>';
+function pn(id) {
+  const i = ORDER.indexOf(id), lab = x => { const m = MAP[x]; return esc(m.c ? m.c.ten : m.t.ten); };
+  const p = ORDER[i - 1], n = ORDER[i + 1];
+  return `<div class="pn">${p && MAP[p].g === MAP[id].g ? `<a href="#${p}"><small>‹ Trước</small>${lab(p)}</a>` : ''}${n && MAP[n].g === MAP[id].g ? `<a class="nx" href="#${n}"><small>Tiếp ›</small>${lab(n)}</a>` : ''}</div>`;
+}
+function home() {
+  const q = QUICK.map(([g, s]) => IDX.find(i => i.g.id === g && i.ten.includes(s))).filter(Boolean);
+  return `<section class="hero"><h1>Hướng dẫn sử dụng LMS và EMS</h1><p>Chọn vai trò của mình, hoặc gõ việc cần làm vào ô tìm kiếm. Mỗi việc là một trang ngắn, có từng bước và hình chụp màn hình thật.</p>
+    <button class="sbtn" data-open><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Tìm: chấm bài, điểm danh…</span></button></section>
+  <div class="roles">${HD.map(g => `<a class="role" href="#${g.trang[0].id}"><span class="ic${g.he === 'EMS' ? ' ems' : ''}"><svg class="ico" viewBox="0 0 24 24">${ICON[g.id]}</svg></span><b>${esc(g.ten)}</b><span>${esc(g.mo)}</span><i>${g.he} · ${g.trang.length} chủ đề ›</i></a>`).join('')}</div>
+  <div class="home2"><section><h2>Việc hay tìm</h2><ul class="quick">${q.map(i => `<li><a href="#${i.id}">${esc(i.ten)}<small>${esc(i.g.ten)} · ${i.g.he}</small></a></li>`).join('')}</ul></section>
+  <section><h2>Địa chỉ đăng nhập</h2><p>LMS (học trực tuyến): <a href="https://app.pqs-global.com" target="_blank" rel="noopener">app.pqs-global.com</a></p><p>EMS (quản lý đào tạo): <a href="https://smart.pqs-global.com" target="_blank" rel="noopener">smart.pqs-global.com</a></p>${HELP}</section></div>`;
+}
+let spy;
+function render() {
+  let id = decodeURIComponent(location.hash.slice(1));
+  if (spy) { spy.disconnect(); spy = null; }
+  const main = $('#main');
+  const m = MAP[id];
+  menu(false);
+  if (!m) { side(); main.innerHTML = home(); document.title = 'Hướng dẫn LMS, EMS PQS'; window.scrollTo(0, 0); return; }
+  const { g, t, c, sec } = m;
+  closedG.delete(g.id);
+  side(id);
+  let body, toc = '';
+  if (c) body = `${crumb(g, t)}<h1>${esc(c.ten)}</h1>${acts}<article>${blocks(c.khoi, g)}</article>`;
+  else if (t.tach) body = `${crumb(g)}<h1>${esc(t.ten)}</h1>${acts}<article>${blocks(t.dau, g)}</article><div class="kids">${t.con.map(x => `<a class="card" href="#${x.id}"><b>${esc(x.ten)}</b><span>${esc(txt(x.khoi).slice(0, 90))}…</span></a>`).join('')}</div>`;
+  else {
+    body = `${crumb(g)}<h1>${esc(t.ten)}</h1>${acts}<article>${blocks(t.dau, g)}${t.con.map(x => `<h2 id="${x.id}"><a href="#${x.id}">${esc(x.ten)}</a></h2>${blocks(x.khoi, g)}`).join('')}</article>`;
+    if (t.con.length) toc = `<aside class="toc" aria-label="Trên trang này"><p>Trên trang này</p>${t.con.map(x => `<a href="#${x.id}" data-s="${x.id}">${esc(x.ten)}</a>`).join('')}</aside>`;
+  }
+  main.innerHTML = `<div>${body}${pn(c || !sec ? id : t.id)}${HELP}</div>${toc}`;
+  document.title = (c ? c.ten : t.ten) + ' · Hướng dẫn PQS';
+  if (sec) document.getElementById(sec.id)?.scrollIntoView(); else window.scrollTo(0, 0);
+  if (toc) {
+    spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { main.querySelectorAll('.toc a').forEach(a => a.classList.toggle('on', a.dataset.s === e.target.id)); } }, { rootMargin: '-80px 0px -70% 0px' });
+    t.con.forEach(x => { const h = document.getElementById(x.id); if (h) spy.observe(h); });
+  }
+  const on = $('#side a.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+$('#main').addEventListener('click', async e => {
+  const z = e.target.closest('[data-z]');
+  if (z) { const d = $('#zoom'); d.querySelector('img').src = z.dataset.z; d.showModal(); return; }
+  if (e.target.closest('[data-open]')) { search(); return; }
+  const cp = e.target.closest('#copy');
+  if (cp) { try { await navigator.clipboard.writeText(location.href); cp.querySelector('span').textContent = 'Đã sao chép link'; } catch { cp.querySelector('span').textContent = 'Không sao chép được, hãy chép địa chỉ trên thanh trình duyệt'; } }
+});
+$('#zoom').addEventListener('click', () => $('#zoom').close());
+
+// Tìm kiếm (gõ có dấu hay không dấu đều được)
+const dlg = $('#sdlg'), sq = $('#sq'), sres = $('#sres');
+let sel = 0;
+function search() { dlg.showModal(); sq.value = ''; find(); sq.focus(); }
+function mark(s, terms) {
+  const f = fold(s); const hit = new Array(s.length).fill(false);
+  for (const t of terms) { let i = f.indexOf(t); while (i >= 0) { for (let k = i; k < i + t.length; k++) hit[k] = true; i = f.indexOf(t, i + t.length); } }
+  let o = '', on = false; [...s].forEach((ch, i) => { if (hit[i] !== on) { o += hit[i] ? '<em>' : '</em>'; on = hit[i]; } o += esc(ch); }); return o + (on ? '</em>' : '');
+}
+function find() {
+  const raw = sq.value.trim().toLowerCase(), terms = fold(raw).split(/\s+/).filter(Boolean), ph = terms.join(' ');
+  if (!terms.length) { sres.innerHTML = `<div class="empty">Gõ việc cần làm. Ví dụ: <b>chấm bài</b>, <b>diem danh</b>, <b>đổi mật khẩu</b>, <b>học bù</b>.</div>`; return; }
+  const r = [];
+  for (const it of IDX) {
+    if (!terms.every(t => it.ft.includes(t) || it.fx.includes(t))) continue;
+    let sc = 0; for (const t of terms) sc += it.ft.includes(t) ? 10 : 1;
+    if (it.ft.includes(ph)) sc += 30; else if (it.fx.includes(ph)) sc += 8;
+    const lo = (it.ten + ' ' + it.tren).toLowerCase();
+    if (raw !== ph && lo.includes(raw)) sc += 25; else if (raw !== ph && it.text.toLowerCase().includes(raw)) sc += 6;
+    r.push([sc, it]);
+  }
+  r.sort((a, b) => b[0] - a[0]);
+  sel = 0;
+  sres.innerHTML = r.length ? r.slice(0, 40).map(([, it], i) => {
+    const p = it.fx.indexOf(terms.find(t => it.fx.includes(t)) || '\u0000');
+    const sn = p >= 0 ? (p > 40 ? '…' : '') + it.text.slice(Math.max(0, p - 40), p + 110) + '…' : '';
+    return `<a href="#${it.id}" class="${i ? '' : 'sel'}"><b>${mark(it.ten, terms)}</b><small>${esc(it.g.ten)} · ${it.g.he}${it.tren ? ' › ' + esc(it.tren) : ''}</small>${sn ? `<span class="sn">${mark(sn, terms)}</span>` : ''}</a>`;
+  }).join('') : `<div class="empty">Không thấy trang nào khớp. Thử từ khác ngắn hơn, hoặc gọi PQS: 0981 691 663.</div>`;
+}
+sq.addEventListener('input', find);
+sq.addEventListener('keydown', e => {
+  const a = [...sres.querySelectorAll('a')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!a.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('sel', i === sel)); a[sel].scrollIntoView({ block: 'nearest' }); }
+  if (e.key === 'Enter' && a[sel]) { e.preventDefault(); location.hash = a[sel].getAttribute('href'); dlg.close(); }
+});
+sres.addEventListener('click', e => { if (e.target.closest('a')) dlg.close(); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('#sclose').addEventListener('click', () => dlg.close());
+$('#sopen').addEventListener('click', search);
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' || e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (!dlg.open) search(); }
+});
+
+// Mục lục trượt trên điện thoại
+function menu(o) { $('#side').classList.toggle('open', o); $('#veil').classList.toggle('open', o); $('#mbtn').setAttribute('aria-expanded', o); }
+$('#mbtn').addEventListener('click', () => menu(!$('#side').classList.contains('open')));
+$('#veil').addEventListener('click', () => menu(false));
+
+window.addEventListener('hashchange', render);
+render();
+}
+</script>
+</body>
+</html>
